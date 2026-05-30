@@ -1,0 +1,76 @@
+<header class="homeHeader">
+    <img class="imgHomeH" src="/favicon.jpg" alt="" />
+    <span>
+        <h1 class="homeTitleH">Love Location</h1>
+        <p class="homePH">Fórmula para encontrar tu alma gemela</p>
+    </span>
+    <a class="linkedButton" href="#algoritmo">
+        Inicar Algoritmo <span class="material-symbols-outlined"
+            >arrow_forward</span
+        >
+    </a>
+</header>
+<style>
+    .homeHeader {
+        display: flex;
+        height: 100dvh;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+    }
+    .imgHomeH {
+        width: 10rem;
+        height: 10rem;
+        animation: 2s linear 0.5s opacityImg infinite;
+    }
+    .homeTitleH {
+        font-size: 5rem;
+        font-weight: 800;
+        color: var(--primary-text);
+    }
+    .homePH {
+        text-align: center;
+        font-size: 1.8rem;
+        color: rgba(128, 128, 128, 0.522);
+        
+    }
+    @keyframes opacityImg {
+        0% {
+            opacity: 100%;
+        }
+        25% {
+            opacity: 75%;
+        }
+        50% {
+            opacity: 50%;
+        }
+        75% {
+            opacity: 75%;
+        }
+        100% {
+            opacity: 100%;
+        }
+    }
+    .linkedButton {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 0.4rem;
+        background-color: var(--primary-container);
+        height: 9.5dvh;
+        width: 17dvw;
+        font-size: 1.3rem;
+        font-weight: 200;
+        color: white;
+        border-radius: 1rem;
+    }
+    .linkedButton:hover {
+        box-shadow: 1px 2.5px 20px var(--primary-container);
+        font-weight: 400;
+        span {
+            transform: translateX(.3rem);
+        }
+    }
+</style>

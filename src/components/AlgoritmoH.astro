@@ -1,0 +1,110 @@
+---
+import ItemAl from "./ItemAl.astro";
+---
+
+<section id="algoritmo">
+    <header>
+        <h3>El laboratorio</h3>
+        <p>Configura tus gustos para tu búsqueda</p>
+    </header>
+    <section>
+        <article class="partAl1">
+            <h1>
+                <span class="material-symbols-outlined">person_search</span>¿A
+                QUIÉN BUSCAS?
+            </h1>
+            <section>
+                <ItemAl
+                    icoClass="material-symbols-outlined"
+                    icoName="female"
+                    itemTitle="Mujer"
+                />
+                <ItemAl
+                    icoClass="material-symbols-outlined"
+                    icoName="male"
+                    itemTitle="Hombre"
+                />
+                <ItemAl
+                    icoClass="material-symbols-outlined"
+                    icoName="diversity_3"
+                    itemTitle="Ambos"
+                />
+            </section>
+        </article>
+        <article class="partAl2">
+            <h1>
+                <span class="material-symbols-outlined">groups</span> DENSIDAD DE
+                POBLACIÓN
+            </h1>
+            <section>
+                <ItemAl
+                    icoClass="material-symbols-outlined"
+                    icoName="female"
+                    itemTitle="Mujer"
+                />
+                <ItemAl
+                    icoClass="material-symbols-outlined"
+                    icoName="male"
+                    itemTitle="Hombre"
+                />
+                <ItemAl
+                    icoClass="material-symbols-outlined"
+                    icoName="diversity_3"
+                    itemTitle="Ambos"
+                />
+            </section>
+        </article>
+    </section>
+</section>
+<style>
+    #algoritmo {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        align-items: center;
+        height: 80dvh;
+        header {
+            h3 {
+                text-align: center;
+                color: var(--primary-text);
+                font-size: 2.5rem;
+                font-weight: 400;
+            }
+            p {
+                font-size: 1.2rem;
+                font-weight: 300;
+            }
+        }
+        section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            background-color: white;
+            width: 70dvw;
+            height: 80dvh;
+            gap: 1.2rem;
+            .partAl1,
+            .partAl2 {
+                display: flex;
+                width: 100%;
+                flex-direction: column;
+                gap: 0.8rem;
+                height: 100%;
+                h1 {
+                    display: flex;
+                    justify-content: start;
+                    align-items: center;
+                    gap: 0.4rem;
+                }
+                section {
+                    width: 100%;
+                    display: flex;
+                    align-items: start;
+                    justify-content: start;
+                    gap: .5rem;
+                }
+            }
+        }
+    }
+</style>

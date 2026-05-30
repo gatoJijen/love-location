@@ -1,0 +1,43 @@
+---
+interface itemProps {
+    icoClass: string,
+    icoName: string,
+    itemTitle: string
+}
+
+const {icoClass, icoName, itemTitle} = Astro.props
+---
+
+<button class="itemH">
+    <span class=`${icoClass}`>{icoName}</span>
+    <p>{itemTitle}</p>
+</button>
+
+<style>
+    .itemH {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: .3rem;
+        padding: .5rem;
+        width: 7.45dvw;
+        height: 14.2vh;
+        border: 2px solid rgba(164, 40, 50, 0.376);
+        border-radius: 1rem;
+        cursor: pointer;
+        span {
+            color: var(--primary-text);
+        }
+    }
+    .itemH:hover {
+        border: 2px solid rgba(164, 40, 50, 0.8);
+        span {
+            scale: 1.2;
+        }
+    }
+    .itemH:focus {
+        background-color: rgba(164, 40, 50, 0.2);
+        border: 2px solid rgba(164, 40, 50);
+    }
+</style>

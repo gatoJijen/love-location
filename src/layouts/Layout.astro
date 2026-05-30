@@ -1,3 +1,6 @@
+---
+import '../styles/style.css'
+---
 <!doctype html>
 <html lang="en">
 	<head>
@@ -7,6 +10,8 @@
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Astro Basics</title>
+		<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 	</head>
 	<body>
 		<slot />
@@ -19,5 +24,6 @@
 		margin: 0;
 		width: 100%;
 		height: 100%;
+		background-color: var(--bg-background);
 	}
 </style>
