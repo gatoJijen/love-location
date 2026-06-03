@@ -2,109 +2,446 @@
 import ItemAl from "./ItemAl.astro";
 ---
 
-<section id="algoritmo">
-    <header>
+<form id="algoritmo">
+    <header class="headerAl">
         <h3>El laboratorio</h3>
         <p>Configura tus gustos para tu búsqueda</p>
     </header>
-    <section>
+
+    <section class="secAl">
+        <!-- Parte 1: ¿A QUIÉN BUSCAS? -->
         <article class="partAl1">
             <h1>
-                <span class="material-symbols-outlined">person_search</span>¿A
-                QUIÉN BUSCAS?
+                <span class="material-symbols-outlined">person_search</span>
+                ¿A QUIÉN BUSCAS?
             </h1>
             <section>
-                <ItemAl
-                    icoClass="material-symbols-outlined"
-                    icoName="female"
-                    itemTitle="Mujer"
-                />
-                <ItemAl
-                    icoClass="material-symbols-outlined"
-                    icoName="male"
-                    itemTitle="Hombre"
-                />
-                <ItemAl
-                    icoClass="material-symbols-outlined"
-                    icoName="diversity_3"
-                    itemTitle="Ambos"
-                />
+                <div class="part1">
+                    <ItemAl
+                        icoClass="material-symbols-outlined"
+                        icoName="female"
+                        itemTitle="Mujer"
+                        gender="mujer"
+                    />
+                    <ItemAl
+                        icoClass="material-symbols-outlined"
+                        icoName="male"
+                        itemTitle="Hombre"
+                        gender="hombre"
+                    />
+                    <ItemAl
+                        icoClass="material-symbols-outlined"
+                        icoName="diversity_3"
+                        itemTitle="Ambos"
+                        gender="ambos"
+                    />
+                </div>
             </section>
         </article>
+
+        <!-- Parte 2: DENSIDAD DE POBLACIÓN + EDAD -->
         <article class="partAl2">
             <h1>
-                <span class="material-symbols-outlined">groups</span> DENSIDAD DE
-                POBLACIÓN
+                <span class="material-symbols-outlined">groups</span>
+                DENSIDAD DE POBLACIÓN
             </h1>
             <section>
-                <ItemAl
-                    icoClass="material-symbols-outlined"
-                    icoName="female"
-                    itemTitle="Mujer"
-                />
-                <ItemAl
-                    icoClass="material-symbols-outlined"
-                    icoName="male"
-                    itemTitle="Hombre"
-                />
-                <ItemAl
-                    icoClass="material-symbols-outlined"
-                    icoName="diversity_3"
-                    itemTitle="Ambos"
-                />
+                <article id="inpAlDen">
+                    <div class="inpAlCont">
+                        <span class="inpAlSpan1">Rural</span>
+                        <input
+                            type="range"
+                            id="density"
+                            min="500"
+                            max="8000000"
+                            step="500"
+                            value="5000"
+                            class="inpAlInp"
+                        />
+                        <span id="density-value">5,000 hab.</span>
+                        <span class="inpAlSpan2">Metropolis</span>
+                    </div>
+                </article>
+
+                <!-- Campos de edad (ahora influyen en el cálculo) -->
+                <div class="ageAl">
+                    <div>
+                        <label
+                            class="block text-sm font-medium text-gray-700 mb-1"
+                            >Tu edad</label
+                        >
+                        <input
+                            type="number"
+                            id="userAge"
+                            value="30"
+                            class="w-full p-3 border rounded-xl"
+                        />
+                    </div>
+                    <div>
+                        <label
+                            class="block text-sm font-medium text-gray-700 mb-1"
+                            >Rango de edad deseado</label
+                        >
+                        <div class="flex gap-2">
+                            <input
+                                type="number"
+                                id="ageMin"
+                                value="25"
+                                class="w-full p-3 border rounded-xl"
+                            />
+                            <span class="self-center text-gray-400">-</span>
+                            <input
+                                type="number"
+                                id="ageMax"
+                                value="35"
+                                class="w-full p-3 border rounded-xl"
+                            />
+                        </div>
+                    </div>
+                </div>
             </section>
         </article>
     </section>
-</section>
+    <article>
+        <button type="button" id="calcular-btn" class="calcular-btn">
+            Calcular mis Almas Gemelas
+        </button>
+
+        <!-- Resultado -->
+        <div id="resultado" class="resultado hidden">
+            <p class="numero" id="numero">0</p>
+            <p class="mensaje" id="mensaje"></p>
+        </div>
+    </article>
+</form>
+
 <style>
     #algoritmo {
         display: flex;
         flex-direction: column;
-        justify-content: space-around;
         align-items: center;
-        height: 80dvh;
-        header {
-            h3 {
-                text-align: center;
-                color: var(--primary-text);
-                font-size: 2.5rem;
-                font-weight: 400;
-            }
-            p {
-                font-size: 1.2rem;
-                font-weight: 300;
-            }
+        padding: 2rem;
+        max-width: 80dvw;
+        margin: 0 auto;
+        height: 50rem;
+    }
+
+    .headerAl {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    .headerAl h3 {
+        font-size: 2.4rem;
+        color: #a42832;
+        font-weight: 500;
+    }
+    .headerAl p {
+        color: #666;
+        font-size: 1.1rem;
+    }
+
+    .secAl {
+        display: flex;
+        background: white;
+        border-radius: 1.5rem;
+        padding: 1.8rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        flex: 1;
+        width: 60dvw;
+        height: 120%;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        .partAl1,
+        .partAl2 {
+            width: 100%;
         }
-        section {
+    }
+
+    .partAl1 h1,
+    .partAl2 h1 {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 1.35rem;
+        color: #333;
+        margin-bottom: 1.2rem;
+    }
+
+    .part1 {
+        display: flex;
+        gap: 1.2rem;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        width: 100%;
+    }
+
+    .calcular-btn {
+        width: 20rem;
+        max-width: 20rem;
+        background: linear-gradient(to right, #e05a7c, #9b2e4d);
+        color: white;
+        font-weight: 600;
+        padding: 1.1rem;
+        border-radius: 9999px;
+        font-size: 1.15rem;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .calcular-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(224, 90, 124, 0.3);
+    }
+
+    .resultado {
+        margin-top: 2rem;
+        text-align: center;
+    }
+    .numero {
+        font-size: 4.5rem;
+        font-weight: 700;
+        background: linear-gradient(to right, #e05a7c, #9b2e4d);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .mensaje {
+        font-size: 1.2rem;
+        color: #555;
+    }
+    #inpAlDen {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 2.5rem 0 1.5rem 0; /* espacio para labels */
+    }
+    .inpAlInp {
+        width: 23rem !important;
+        background-color: #830c1d;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    /* ==================== TRACK ==================== */
+    .inpAlInp::-webkit-slider-runnable-track {
+        background: #e0bfbe; /* color suave como en la imagen */
+        height: 4px;
+        min-width: 100% !important;
+        border-radius: 9999px;
+        outline: none;
+        border: none;
+    }
+
+    .inpAlInp::-moz-range-track {
+        background: #e0bfbe;
+        height: 4px;
+        min-width: 100% !important;
+        border-radius: 9999px;
+        border: none;
+        outline: none;
+    }
+
+    /* ==================== THUMB ==================== */
+    .inpAlInp::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        height: 24px;
+        width: 24px;
+        color: #830c1d;
+        background: #830c1d; /* primary - rojo oscuro */
+        border-radius: 50%;
+        border: 3.5px solid #ffffff;
+        box-shadow: 0 4px 12px rgba(131, 12, 29, 0.35);
+        margin-top: -10px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        outline: none;
+    }
+
+    .inpAlInp::-moz-range-thumb {
+        height: 24px;
+        width: 24px;
+        color: #830c1d;
+        background: #830c1d;
+        border-radius: 50%;
+        border: 3.5px solid #ffffff;
+        box-shadow: 0 4px 12px rgba(131, 12, 29, 0.35);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        outline: none;
+    }
+
+    /* Hover y Focus */
+    .inpAlInp::-webkit-slider-thumb:hover {
+        background: #9b2e4d;
+        box-shadow: 0 6px 16px rgba(131, 12, 29, 0.45);
+        transform: scale(1.08);
+    }
+
+    .inpAlInp:focus::-webkit-slider-thumb {
+        outline: none;
+        box-shadow: 0 0 0 6px rgba(131, 12, 29, 0.2);
+    }
+
+    /* ==================== LABELS ==================== */
+    .inpAlSpan1,
+    .inpAlSpan2 {
+        position: absolute;
+        top: 0;
+        font-size: 0.95rem;
+        color: #666;
+        font-weight: 500;
+    }
+
+    .inpAlSpan1 {
+        left: 0;
+    }
+
+    .inpAlSpan2 {
+        right: 0;
+    }
+
+    /* Valor actual */
+    #density-value {
+        position: absolute;
+        top: 0rem; /* justo debajo del slider */
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #830c1d;
+        white-space: nowrap;
+        background: white;
+        padding: 0 12px;
+        z-index: 10;
+    }
+    .ageAl {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        div {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 2rem;
-            background-color: white;
-            width: 70dvw;
-            height: 80dvh;
-            gap: 1.2rem;
-            .partAl1,
-            .partAl2 {
-                display: flex;
-                width: 100%;
-                flex-direction: column;
-                gap: 0.8rem;
-                height: 100%;
-                h1 {
-                    display: flex;
-                    justify-content: start;
-                    align-items: center;
-                    gap: 0.4rem;
-                }
-                section {
-                    width: 100%;
-                    display: flex;
-                    align-items: start;
-                    justify-content: start;
-                    gap: .5rem;
-                }
+            flex-direction: column;
+            gap: 0.5rem;
+            width: 100%;
+            flex-wrap: wrap;
+            text-align: center;
+            label {
+                text-align: start;
+                font-size: 0.95rem;
+                color: #666;
+                font-weight: 500;
+            }
+            input {
+                background-color: #fde3db;
+                border: none;
+                padding: .3rem;
+                outline: none;
             }
         }
     }
 </style>
+
+<script>
+    import { calcularAlmasGemelas } from "../scripts/almasGemelas.js";
+
+    // Valores genéricos fijos (no visibles para el usuario)
+    const Fa = 0.35; // % Solteros/as
+    const Fc = 0.22; // % Compatibilidad
+    const Fp = 0.15; // % Atractivo físico
+    const Fi = 0.08; // Química mutua
+    document
+        .getElementById("algoritmo")
+        .addEventListener("submit", function (event) {
+            event.preventDefault(); // Detiene la recarga
+            console.log("Formulario enviado sin recargar");
+            // Aquí puedes enviar datos con fetch o AJAX
+        });
+    function calcularFraccionEdad(userAge, ageMin, ageMax) {
+        const rangoDeseado = ageMax - ageMin;
+        // Estimación realista: entre más amplio el rango, mayor porcentaje
+        let fe = Math.max(0.08, Math.min(0.28, rangoDeseado / 25));
+
+        // Ajuste según la edad del usuario (personas cercanas a su edad suelen ser más comunes)
+        const diferenciaCentro = Math.abs(userAge - (ageMin + ageMax) / 2);
+        if (diferenciaCentro < 5) fe += 0.04;
+
+        return Math.min(0.32, fe);
+    }
+
+    function actualizarResultado() {
+        const selectedBtn = document.querySelector(".gender-btn.active");
+        const P =
+            parseFloat(document.getElementById("density").value) || 5000000;
+
+        const userAge =
+            parseInt(document.getElementById("userAge").value) || 30;
+        const ageMin = parseInt(document.getElementById("ageMin").value) || 25;
+        const ageMax = parseInt(document.getElementById("ageMax").value) || 35;
+
+        const Fg = selectedBtn?.dataset.gender === "ambos" ? 1 : 0.5;
+        const Fe = calcularFraccionEdad(userAge, ageMin, ageMax);
+
+        try {
+            const resultado = calcularAlmasGemelas(P, Fg, Fe, Fa, Fc, Fp, Fi);
+
+            document.getElementById("numero").textContent =
+                resultado.toLocaleString("es-ES");
+
+            const mensajeEl = document.getElementById("mensaje");
+            if (resultado > 1000)
+                mensajeEl.textContent = "¡Tienes muchas opciones! 🌟";
+            else if (resultado > 100)
+                mensajeEl.textContent = "Hay buenas posibilidades ✨";
+            else
+                mensajeEl.textContent = "¡Es momento de ampliar tu círculo! 🔍";
+
+            document.getElementById("resultado").classList.remove("hidden");
+        } catch (e) {
+            console.error(e);
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        // Selección de género
+        document.querySelectorAll(".gender-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document
+                    .querySelectorAll(".gender-btn")
+                    .forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                actualizarResultado();
+            });
+        });
+
+        // Slider de densidad
+        const densitySlider = document.getElementById("density");
+        const densityValue = document.getElementById("density-value");
+
+        densitySlider.addEventListener("input", () => {
+            densityValue.textContent =
+                parseInt(densitySlider.value).toLocaleString("es-ES") + " hab.";
+            actualizarResultado();
+        });
+
+        // Inputs de edad
+        const ageInputs = ["userAge", "ageMin", "ageMax"];
+        ageInputs.forEach((id) => {
+            document
+                .getElementById(id)
+                .addEventListener("input", actualizarResultado);
+        });
+
+        // Seleccionar por defecto "Mujer"
+        const firstGender = document.querySelector(".gender-btn");
+        if (firstGender) firstGender.classList.add("active");
+
+        document
+            .getElementById("calcular-btn")
+            .addEventListener("click", actualizarResultado);
+
+        // Cálculo inicial
+        setTimeout(actualizarResultado, 300);
+    });
+</script>

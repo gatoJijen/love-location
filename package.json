@@ -12,6 +12,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^6.3.8"
+    "astro": "^6.3.8",
+    "love-location": "link:",
+    "nanostores": "^1.3.0"
   }
 }

@@ -2,14 +2,18 @@
 interface itemProps {
     icoClass: string,
     icoName: string,
-    itemTitle: string
+    itemTitle: string,
+    gender?: string
 }
 
-const {icoClass, icoName, itemTitle} = Astro.props
+const {icoClass, icoName, itemTitle, gender} = Astro.props
 ---
 
-<button class="itemH">
-    <span class=`${icoClass}`>{icoName}</span>
+<button 
+    class="itemH gender-btn" 
+    data-gender={gender || itemTitle.toLowerCase()}
+>
+    <span class={icoClass}>{icoName}</span>
     <p>{itemTitle}</p>
 </button>
 
@@ -19,25 +23,33 @@ const {icoClass, icoName, itemTitle} = Astro.props
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        gap: .3rem;
-        padding: .5rem;
-        width: 7.45dvw;
-        height: 14.2vh;
-        border: 2px solid rgba(164, 40, 50, 0.376);
-        border-radius: 1rem;
+        gap: .6rem;
+        padding: 1rem;
+        width: 6.34rem;
+        height: 5.8rem;
+        border: 2px solid rgba(164, 40, 50, 0.25);
+        border-radius: 1.2rem;
         cursor: pointer;
-        span {
-            color: var(--primary-text);
-        }
+        background: white;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     }
     .itemH:hover {
-        border: 2px solid rgba(164, 40, 50, 0.8);
-        span {
-            scale: 1.2;
-        }
+        border-color: rgba(164, 40, 50, 0.6);
+        transform: translateY(-3px);
     }
-    .itemH:focus {
-        background-color: rgba(164, 40, 50, 0.2);
-        border: 2px solid rgba(164, 40, 50);
+    .itemH:focus, .itemH.active{
+        border-color: #a42832;
+        background-color: rgba(164, 40, 50, 0.08);
+        box-shadow: 0 4px 15px rgba(164, 40, 50, 0.15);
+    }
+    .itemH span {
+        font-size: 1.8rem;
+        color: #a42832;
+    }
+    .itemH p {
+        font-weight: 500;
+        color: #333;
+        margin: 0;
     }
 </style>
